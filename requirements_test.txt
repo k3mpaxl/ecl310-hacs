@@ -2,4 +2,4 @@
 # pytest itself comes with the test library below, which pins it exactly.
 # Pinned to the Home Assistant it carries: 0.13.364 is 2026.9.1.
 pytest-homeassistant-custom-component==0.13.375
-modbus-connection[tmodbus]>=4.12.7,<5
+modbus-connection[tmodbus]>=4.12.8,<5
