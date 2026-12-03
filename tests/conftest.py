@@ -1,24 +1,18 @@
 """Test fixtures.
 
 The tests run the integration inside a real Home Assistant, provided by
-``pytest-homeassistant-custom-component``. Home Assistant looks for custom
-integrations under its configuration directory, which in these tests is the one
-that ships with that plugin, so the integration is installed there for the
-duration of the session and removed again afterwards.
+``pytest-homeassistant``, the official plugin. It loads automatically and lets
+Home Assistant find the integration in ``custom_components`` of the project
+(``pythonpath`` in ``pytest.ini``).
 """
 
 from __future__ import annotations
 
-import shutil
-from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-import pytest_homeassistant_custom_component
 from modbus_connection import IllegalDataAddressError
 from modbus_connection.mock import MockModbusConnection
-
-pytest_plugins = "pytest_homeassistant_custom_component"
 
 DOMAIN = "ecl310"
 
@@ -142,21 +136,6 @@ ENTRY_DATA = {
     "unit_id": 1,
     "framer": "socket",
 }
-
-
-@pytest.fixture(autouse=True, scope="session")
-def install_integration() -> None:
-    """Put the integration where Home Assistant looks for custom components."""
-    source = Path(__file__).parent.parent / "custom_components" / DOMAIN
-    config = Path(pytest_homeassistant_custom_component.__file__).parent
-    target = config / "testing_config" / "custom_components" / DOMAIN
-
-    shutil.rmtree(target, ignore_errors=True)
-    shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__"))
-    try:
-        yield
-    finally:
-        shutil.rmtree(target, ignore_errors=True)
 
 
 @pytest.fixture(autouse=True)

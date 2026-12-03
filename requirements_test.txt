@@ -1,5 +1,5 @@
 -r requirements_common.txt
 # pytest itself comes with the test library below, which pins it exactly.
-# Pinned to the Home Assistant it carries: 0.13.364 is 2026.9.1.
-pytest-homeassistant-custom-component==0.13.375
+# The official plugin: its version is the Home Assistant version it carries.
+pytest-homeassistant==2026.12.0
 modbus-connection[tmodbus]>=4.12.8,<5

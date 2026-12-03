@@ -1,4 +1,4 @@
 -r requirements_lint.txt
 colorlog==6.12.0
-homeassistant==2026.11.3
+homeassistant==2026.12.0
 modbus-connection[tmodbus]>=4.12.8,<5
